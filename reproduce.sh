@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the chart's plugin install script in the chart's curl image, for
+# Runs the chart's plugin install script in curl 8.24.0, for
 # opencost-helm-chart main and for PR #430, and saves what it prints.
 #
 # Usage: ./reproduce.sh before|after|tests|clean
