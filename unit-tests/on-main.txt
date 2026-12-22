@@ -1,0 +1,242 @@
+
+### Chart [ opencost ] src/before-with-tests/charts/opencost
+
+ FAIL  test plugins	src/before-with-tests/charts/opencost/tests/plugins_test.yaml
+	- should pin the default plugins version and not query releases/latest
+
+		- asserts[0] `matchRegex` fail
+			Template:	opencost/templates/install-plugins.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["install_plugins.sh"]
+			Expected to match:
+				VER="v0\.0\.16"
+			Actual:
+				set -ex
+				rm -f /opt/opencost/plugin/bin/*
+				mkdir -p /opt/opencost/plugin/bin
+				cd /opt/opencost/plugin/bin
+				OSTYPE=$(cat /etc/os-release)
+				OS=''
+				case "$OSTYPE" in
+				  *Linux*) OS='linux';;
+				  *)         echo "$OSTYPE is unsupported" && exit 1 ;;
+				esac
+				
+				UNAME_OUTPUT=$(uname -m)
+				ARCH=''
+				case "$UNAME_OUTPUT" in
+				  *x86_64*) ARCH='amd64';;
+				  *amd64*) ARCH='amd64';;
+				  *aarch64*) ARCH='arm64';;
+				  *arm64*) ARCH='arm64';;
+				  *)         echo "$UNAME_OUTPUT is unsupported" && exit 1 ;;
+				esac
+				VER=$(curl --silent https://api.github.com/repos/opencost/opencost-plugins/releases/latest | grep ".tag_name" | awk -F\" '{print $4}')
+				curl -fsSLO "https://github.com/opencost/opencost-plugins/releases/download/$VER/datadog.ocplugin.$OS.$ARCH"
+				chmod a+rx "datadog.ocplugin.$OS.$ARCH"
+
+		- asserts[1] `notMatchRegex` fail
+			Template:	opencost/templates/install-plugins.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["install_plugins.sh"]
+			Expected NOT to match:
+				releases/latest
+			Actual:
+				set -ex
+				rm -f /opt/opencost/plugin/bin/*
+				mkdir -p /opt/opencost/plugin/bin
+				cd /opt/opencost/plugin/bin
+				OSTYPE=$(cat /etc/os-release)
+				OS=''
+				case "$OSTYPE" in
+				  *Linux*) OS='linux';;
+				  *)         echo "$OSTYPE is unsupported" && exit 1 ;;
+				esac
+				
+				UNAME_OUTPUT=$(uname -m)
+				ARCH=''
+				case "$UNAME_OUTPUT" in
+				  *x86_64*) ARCH='amd64';;
+				  *amd64*) ARCH='amd64';;
+				  *aarch64*) ARCH='arm64';;
+				  *arm64*) ARCH='arm64';;
+				  *)         echo "$UNAME_OUTPUT is unsupported" && exit 1 ;;
+				esac
+				VER=$(curl --silent https://api.github.com/repos/opencost/opencost-plugins/releases/latest | grep ".tag_name" | awk -F\" '{print $4}')
+				curl -fsSLO "https://github.com/opencost/opencost-plugins/releases/download/$VER/datadog.ocplugin.$OS.$ARCH"
+				chmod a+rx "datadog.ocplugin.$OS.$ARCH"
+
+	- should look up the latest release with curl -f and guard against an empty VER
+
+		- asserts[0] `matchRegex` fail
+			Template:	opencost/templates/install-plugins.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["install_plugins.sh"]
+			Expected to match:
+				VER=\$\(curl -fsS https://api\.github\.com/repos/opencost/opencost-plugins/releases/latest
+			Actual:
+				set -ex
+				rm -f /opt/opencost/plugin/bin/*
+				mkdir -p /opt/opencost/plugin/bin
+				cd /opt/opencost/plugin/bin
+				OSTYPE=$(cat /etc/os-release)
+				OS=''
+				case "$OSTYPE" in
+				  *Linux*) OS='linux';;
+				  *)         echo "$OSTYPE is unsupported" && exit 1 ;;
+				esac
+				
+				UNAME_OUTPUT=$(uname -m)
+				ARCH=''
+				case "$UNAME_OUTPUT" in
+				  *x86_64*) ARCH='amd64';;
+				  *amd64*) ARCH='amd64';;
+				  *aarch64*) ARCH='arm64';;
+				  *arm64*) ARCH='arm64';;
+				  *)         echo "$UNAME_OUTPUT is unsupported" && exit 1 ;;
+				esac
+				VER=$(curl --silent https://api.github.com/repos/opencost/opencost-plugins/releases/latest | grep ".tag_name" | awk -F\" '{print $4}')
+				curl -fsSLO "https://github.com/opencost/opencost-plugins/releases/download/$VER/datadog.ocplugin.$OS.$ARCH"
+				chmod a+rx "datadog.ocplugin.$OS.$ARCH"
+
+		- asserts[1] `matchRegex` fail
+			Template:	opencost/templates/install-plugins.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["install_plugins.sh"]
+			Expected to match:
+				Could not determine the latest opencost-plugins release; set plugins\.version
+			Actual:
+				set -ex
+				rm -f /opt/opencost/plugin/bin/*
+				mkdir -p /opt/opencost/plugin/bin
+				cd /opt/opencost/plugin/bin
+				OSTYPE=$(cat /etc/os-release)
+				OS=''
+				case "$OSTYPE" in
+				  *Linux*) OS='linux';;
+				  *)         echo "$OSTYPE is unsupported" && exit 1 ;;
+				esac
+				
+				UNAME_OUTPUT=$(uname -m)
+				ARCH=''
+				case "$UNAME_OUTPUT" in
+				  *x86_64*) ARCH='amd64';;
+				  *amd64*) ARCH='amd64';;
+				  *aarch64*) ARCH='arm64';;
+				  *arm64*) ARCH='arm64';;
+				  *)         echo "$UNAME_OUTPUT is unsupported" && exit 1 ;;
+				esac
+				VER=$(curl --silent https://api.github.com/repos/opencost/opencost-plugins/releases/latest | grep ".tag_name" | awk -F\" '{print $4}')
+				curl -fsSLO "https://github.com/opencost/opencost-plugins/releases/download/$VER/datadog.ocplugin.$OS.$ARCH"
+				chmod a+rx "datadog.ocplugin.$OS.$ARCH"
+
+		- asserts[2] `notMatchRegex` fail
+			Template:	opencost/templates/install-plugins.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["install_plugins.sh"]
+			Expected NOT to match:
+				curl --silent
+			Actual:
+				set -ex
+				rm -f /opt/opencost/plugin/bin/*
+				mkdir -p /opt/opencost/plugin/bin
+				cd /opt/opencost/plugin/bin
+				OSTYPE=$(cat /etc/os-release)
+				OS=''
+				case "$OSTYPE" in
+				  *Linux*) OS='linux';;
+				  *)         echo "$OSTYPE is unsupported" && exit 1 ;;
+				esac
+				
+				UNAME_OUTPUT=$(uname -m)
+				ARCH=''
+				case "$UNAME_OUTPUT" in
+				  *x86_64*) ARCH='amd64';;
+				  *amd64*) ARCH='amd64';;
+				  *aarch64*) ARCH='arm64';;
+				  *arm64*) ARCH='arm64';;
+				  *)         echo "$UNAME_OUTPUT is unsupported" && exit 1 ;;
+				esac
+				VER=$(curl --silent https://api.github.com/repos/opencost/opencost-plugins/releases/latest | grep ".tag_name" | awk -F\" '{print $4}')
+				curl -fsSLO "https://github.com/opencost/opencost-plugins/releases/download/$VER/datadog.ocplugin.$OS.$ARCH"
+				chmod a+rx "datadog.ocplugin.$OS.$ARCH"
+
+	- should look up the latest release when plugins.version is null
+
+		- asserts[0] `matchRegex` fail
+			Template:	opencost/templates/install-plugins.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["install_plugins.sh"]
+			Expected to match:
+				VER=\$\(curl -fsS https://api\.github\.com/repos/opencost/opencost-plugins/releases/latest
+			Actual:
+				set -ex
+				rm -f /opt/opencost/plugin/bin/*
+				mkdir -p /opt/opencost/plugin/bin
+				cd /opt/opencost/plugin/bin
+				OSTYPE=$(cat /etc/os-release)
+				OS=''
+				case "$OSTYPE" in
+				  *Linux*) OS='linux';;
+				  *)         echo "$OSTYPE is unsupported" && exit 1 ;;
+				esac
+				
+				UNAME_OUTPUT=$(uname -m)
+				ARCH=''
+				case "$UNAME_OUTPUT" in
+				  *x86_64*) ARCH='amd64';;
+				  *amd64*) ARCH='amd64';;
+				  *aarch64*) ARCH='arm64';;
+				  *arm64*) ARCH='arm64';;
+				  *)         echo "$UNAME_OUTPUT is unsupported" && exit 1 ;;
+				esac
+				VER=$(curl --silent https://api.github.com/repos/opencost/opencost-plugins/releases/latest | grep ".tag_name" | awk -F\" '{print $4}')
+				curl -fsSLO "https://github.com/opencost/opencost-plugins/releases/download/$VER/datadog.ocplugin.$OS.$ARCH"
+				chmod a+rx "datadog.ocplugin.$OS.$ARCH"
+
+		- asserts[1] `matchRegex` fail
+			Template:	opencost/templates/install-plugins.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["install_plugins.sh"]
+			Expected to match:
+				Could not determine the latest opencost-plugins release; set plugins\.version
+			Actual:
+				set -ex
+				rm -f /opt/opencost/plugin/bin/*
+				mkdir -p /opt/opencost/plugin/bin
+				cd /opt/opencost/plugin/bin
+				OSTYPE=$(cat /etc/os-release)
+				OS=''
+				case "$OSTYPE" in
+				  *Linux*) OS='linux';;
+				  *)         echo "$OSTYPE is unsupported" && exit 1 ;;
+				esac
+				
+				UNAME_OUTPUT=$(uname -m)
+				ARCH=''
+				case "$UNAME_OUTPUT" in
+				  *x86_64*) ARCH='amd64';;
+				  *amd64*) ARCH='amd64';;
+				  *aarch64*) ARCH='arm64';;
+				  *arm64*) ARCH='arm64';;
+				  *)         echo "$UNAME_OUTPUT is unsupported" && exit 1 ;;
+				esac
+				VER=$(curl --silent https://api.github.com/repos/opencost/opencost-plugins/releases/latest | grep ".tag_name" | awk -F\" '{print $4}')
+				curl -fsSLO "https://github.com/opencost/opencost-plugins/releases/download/$VER/datadog.ocplugin.$OS.$ARCH"
+				chmod a+rx "datadog.ocplugin.$OS.$ARCH"
+
+
+Charts:      1 failed, 0 passed, 1 total
+Test Suites: 1 failed, 0 passed, 1 total
+Tests:       3 failed, 14 passed, 17 total
+Snapshot:    0 passed, 0 total
+Time:        68.020708ms
+
+Error: plugin "unittest" exited with error

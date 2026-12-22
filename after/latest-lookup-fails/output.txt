@@ -1,0 +1,26 @@
++ rm -f '/opt/opencost/plugin/bin/*'
++ mkdir -p /opt/opencost/plugin/bin
++ cd /opt/opencost/plugin/bin
++ cat /etc/os-release
++ OSTYPE='NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.25.0
+PRETTY_NAME="Alpine Linux v3.25"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"'
++ OS=
++ OS=linux
++ uname -m
++ UNAME_OUTPUT=aarch64
++ ARCH=
++ ARCH=arm64
++ curl -fsS https://api.github.com/repos/opencost/opencost-plugins/releases/no-such-page
++ grep .tag_name
++ awk '-F"' '{print $4}'
+curl: (22) The requested URL returned error: 404
++ VER=
++ '[' -n  ]
++ echo 'Could not determine the latest opencost-plugins release; set plugins.version'
+Could not determine the latest opencost-plugins release; set plugins.version
++ exit 1
+exit code: 1
