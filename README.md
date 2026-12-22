@@ -18,4 +18,4 @@ The chart pulls two third-party images by the tag `latest`: curl, which installs
 ./reproduce.sh clean
 ```
 
-It needs no cluster and takes under a minute. The results go to `out/`. `latest` will point to newer images over time. It was tested on macOS (arm64) with Helm 4.3.2 and helm-unittest 1.0.3.
+It needs bash, git, Helm, Docker with buildx, shasum and helm-unittest, but no cluster. It takes under a minute, and the results go to `out/`. The script exits 0 even when the unit tests it shows have failed, so read the printed results. `latest` will point to newer images over time. It was tested on macOS (arm64) with Helm 4.3.2 and helm-unittest 1.0.3.
