@@ -1,0 +1,5 @@
+checked: 2026-12-22T16:57:17Z
+curlimages/curl:8.24.0 sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+curlimages/curl:latest sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+public.ecr.aws/aws-observability/aws-sigv4-proxy:1.13.1 sha256:d9e62d98e8a1fc8ba8859f491a5792f9134c453a38cc4f529145149eb255bfb9
+public.ecr.aws/aws-observability/aws-sigv4-proxy:latest sha256:d9e62d98e8a1fc8ba8859f491a5792f9134c453a38cc4f529145149eb255bfb9

@@ -1,0 +1,36 @@
+
+### Chart [ opencost ] src/before-with-tests/charts/opencost
+
+ FAIL  third-party images are pinned by digest	src/before-with-tests/charts/opencost/tests/image_pins_test.yaml
+	- pins the plugin installer (curl) image by tag and digest
+
+		- asserts[0] `matchRegex` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	spec.template.spec.initContainers[?(@.name == "plugin-installer")].image
+			Expected to match:
+				^curlimages/curl:[^@:]+@sha256:[0-9a-f]{64}$
+			Actual:
+				curlimages/curl:latest
+
+	- pins the aws-sigv4-proxy sidecar image by tag and digest
+
+		- asserts[0] `matchRegex` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	spec.template.spec.containers[?(@.name == "sigv4proxy")].image
+			Expected to match:
+				^public\.ecr\.aws/aws-observability/aws-sigv4-proxy:[^@:]+@sha256:[0-9a-f]{64}$
+			Actual:
+				public.ecr.aws/aws-observability/aws-sigv4-proxy:latest
+
+
+Charts:      1 failed, 0 passed, 1 total
+Test Suites: 1 failed, 0 passed, 1 total
+Tests:       2 failed, 0 passed, 2 total
+Snapshot:    0 passed, 0 total
+Time:        16.791167ms
+
+Error: plugin "unittest" exited with error
